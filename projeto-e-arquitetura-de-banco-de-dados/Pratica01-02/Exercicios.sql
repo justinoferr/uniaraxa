@@ -1,9 +1,9 @@
 -- Exercício 1
-IF DB_ID('renato_RA') IS NULL
-    CREATE DATABASE renato_RA;
+IF DB_ID('renato_049260') IS NULL
+    CREATE DATABASE renato_049260;
 GO
 
-USE renato_RA;
+USE renato_049260;
 GO
 
 -- Exercício 7
