@@ -4,9 +4,19 @@
 
 **Criado em**: 2026-12-09
 
-**Status**: Rascunho
+**Status**: Esclarecido
 
 **Entrada**: "Desenvolva um sistema de gerenciamento de livros de uma biblioteca. Considere todos os atributos, operações e regras de negócio da seção 3 deste enunciado. Defina requisitos funcionais, histórias de usuário e critérios de aceitação. Não inclua empréstimos, usuários ou autenticação."
+
+## Esclarecimentos
+
+### Sessão 2026-12-09
+
+- P: Os espaços no começo e no fim do título e do autor são mantidos? → R: Não, são removidos antes de validar, comparar e salvar.
+- P: Qual ano vale como "ano atual" na regra do ano de publicação? → R: O ano atual do servidor no momento da requisição.
+- P: O cliente pode mandar o identificador no corpo da requisição? → R: Não, o corpo não tem identificador; vale só o da rota.
+- P: Como responder a corpo ausente ou campo com tipo errado? → R: 400 Bad Request.
+- P: Como tratar alterações simultâneas no acervo? → R: Elas são feitas uma de cada vez, sem perder dados.
 
 ## Cenários de usuário e testes
 
@@ -92,10 +102,12 @@ O bibliotecário remove um livro que saiu do acervo.
 
 ### Casos de borda
 
-- Título ou autor com espaços no começo ou no fim.
-- Ano de publicação igual ao ano atual é válido; o ano seguinte não.
-- Corpo da requisição ausente ou com campo de tipo errado.
-- Várias requisições alterando o acervo ao mesmo tempo.
+- Título ou autor com espaços no começo ou no fim: os espaços são removidos, então " Duna " e
+  "Duna" são iguais.
+- Ano de publicação igual ao ano atual do servidor é válido; o ano seguinte não.
+- Corpo da requisição ausente ou com campo de tipo errado: 400 Bad Request.
+- Várias requisições alterando o acervo ao mesmo tempo: são feitas uma de cada vez e nenhuma se
+  perde.
 - Reinício da aplicação: os livros podem ser perdidos.
 
 ## Requisitos
@@ -120,6 +132,12 @@ O bibliotecário remove um livro que saiu do acervo.
   409 para duplicidade.
 - **FR-011**: O sistema DEVE manter os livros entre requisições enquanto estiver rodando.
 - **FR-012**: O sistema DEVE publicar a documentação das suas operações.
+- **FR-013**: O sistema DEVE remover os espaços do começo e do fim do título e do autor antes de
+  validar, comparar e salvar.
+- **FR-014**: O sistema NÃO DEVE aceitar identificador no corpo da requisição; vale o da rota.
+- **FR-015**: O sistema DEVE responder 400 para corpo ausente ou campo com tipo errado.
+- **FR-016**: O sistema DEVE fazer as alterações no acervo uma de cada vez, sem perder dados em
+  requisições simultâneas.
 
 ### Entidades
 
