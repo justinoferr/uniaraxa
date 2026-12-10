@@ -4,7 +4,7 @@
 
 | Campo | Tipo | Regras |
 |-------|------|--------|
-| Id | int | Gerado pelo repositório, sequencial a partir de 1; o cliente não altera |
+| Id | int | Gerado pelo repositório, sequencial a partir de 1; nunca reaproveitado após exclusão; o cliente não altera |
 | Title | string | Obrigatório, sem espaços nas pontas, não pode ser só espaços |
 | Author | string | Obrigatório, sem espaços nas pontas, não pode ser só espaços |
 | PublicationYear | int | Maior que zero e não maior que o ano atual |

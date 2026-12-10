@@ -21,17 +21,17 @@
 - [ ] T007 Implementar `BookRepository` com `List<Book>`, id sequencial e `lock` em `Biblioteca.Infrastructure/Repositories/BookRepository.cs`
 - [ ] T008 [P] Criar os DTOs `BookRequest` e `BookResponse` em `Biblioteca.Application/DTOs/`
 - [ ] T009 [P] Criar `BookNotFoundException` e `DuplicateBookException` em `Biblioteca.Application/Exceptions/`
-- [ ] T010 Criar `IBookService` e o esqueleto do `BookService` em `Biblioteca.Application/Services/`
+- [ ] T010 Criar `IBookService` e o esqueleto do `BookService` com um objeto de lock privado em `Biblioteca.Application/Services/`
 - [ ] T011 Criar `ProblemDetailsExceptionHandler` mapeando 400/404/409 em `Biblioteca.API/ExceptionHandling/ProblemDetailsExceptionHandler.cs`
-- [ ] T012 Registrar repositório (singleton), serviço (scoped), tratador de exceções, controllers e OpenAPI em `Biblioteca.API/Program.cs`
+- [ ] T012 Registrar repositório (singleton), serviço (singleton), tratador de exceções, controllers e OpenAPI em `Biblioteca.API/Program.cs`
 
 ## Fase 3: História 1 - Cadastrar livro (P1)
 
 **Objetivo**: cadastrar livros com validação e unicidade.
 **Teste independente**: POST válido → 201; título em branco ou ano 0 → 400; mesmo título e autor → 409.
 
-- [ ] T013 [H1] Implementar `BookService.Add` com verificação de duplicidade (ignorando maiúsculas e minúsculas) em `Biblioteca.Application/Services/BookService.cs`
-- [ ] T014 [H1] Implementar `POST /api/livros` devolvendo 201 com `Location` em `Biblioteca.API/Controllers/BooksController.cs`
+- [ ] T013 [H1] Implementar `BookService.Add` com verificação de duplicidade (ignorando maiúsculas e minúsculas) e gravação dentro do lock do serviço em `Biblioteca.Application/Services/BookService.cs`
+- [ ] T014 [H1] Implementar `POST /api/livros` devolvendo 201 com `Location` em `Biblioteca.API/Controllers/BooksController.cs`, marcado com `[ApiController]` para que corpo ausente ou inválido devolva 400
 
 ## Fase 4: História 2 - Listar e consultar livros (P1)
 
@@ -46,7 +46,7 @@
 **Objetivo**: alterar os dados de um livro mantendo o id.
 **Teste independente**: PUT válido → 204; id inexistente → 404; título e autor de outro livro → 409; próprio título → 204.
 
-- [ ] T017 [H3] Implementar `BookService.Update` verificando existência e depois duplicidade, ignorando o próprio livro
+- [ ] T017 [H3] Implementar `BookService.Update` verificando existência e depois duplicidade, ignorando o próprio livro, dentro do lock do serviço
 - [ ] T018 [H3] Implementar `PUT /api/livros/{id}` devolvendo 204 no `BooksController`
 
 ## Fase 6: História 4 - Excluir livro (P3)
@@ -54,7 +54,7 @@
 **Objetivo**: remover um livro.
 **Teste independente**: DELETE → 204 e depois GET → 404; DELETE de id inexistente → 404.
 
-- [ ] T019 [H4] Implementar `BookService.Delete` verificando existência
+- [ ] T019 [H4] Implementar `BookService.Delete` verificando existência dentro do lock do serviço
 - [ ] T020 [H4] Implementar `DELETE /api/livros/{id}` devolvendo 204 no `BooksController`
 
 ## Fase 7: Acabamento
@@ -62,6 +62,7 @@
 - [ ] T021 [P] Criar `Biblioteca.API/Biblioteca.API.http` com requisições para cada cenário de aceitação
 - [ ] T022 [P] Escrever o `README.md` com as instruções de execução
 - [ ] T023 Compilar sem warnings e rodar os cenários do quickstart.md
+- [ ] T024 [P] Escrever o `respostas.md` com as questões teóricas e o relato do desenvolvimento
 
 ## Dependências
 

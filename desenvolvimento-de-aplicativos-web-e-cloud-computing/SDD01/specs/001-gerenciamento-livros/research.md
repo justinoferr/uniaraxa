@@ -9,8 +9,11 @@
 
 ## Acesso concorrente
 
-- **Decisão**: toda operação do repositório roda dentro de um `lock` num objeto privado.
+- **Decisão**: toda operação do repositório roda dentro de um `lock` num objeto privado, e o
+  `BookService` também é singleton, com Add, Update e Delete dentro do seu próprio `lock`.
 - **Motivo**: `List<T>` não é thread-safe e o singleton é compartilhado por todas as requisições.
+  O lock do serviço faz da verificação de duplicidade e da gravação um passo só (achado I1 da
+  análise).
 - **Alternativa descartada**: `ConcurrentDictionary` (não mantém a ordem de inserção sem esforço
   extra; o lock é mais simples para esse tamanho).
 

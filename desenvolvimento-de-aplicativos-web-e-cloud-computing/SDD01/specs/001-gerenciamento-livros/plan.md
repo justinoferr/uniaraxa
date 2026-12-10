@@ -7,7 +7,8 @@
 API REST para cadastrar, listar, consultar, atualizar e excluir livros. ASP.NET Core Web API com
 Controllers em .NET 10, dividida em quatro projetos (DDD simplificado). A entidade `Book` valida os
 próprios dados, o serviço da Application garante unicidade e existência, e um repositório em
-memória registrado como singleton mantém os livros entre requisições. Os erros viram respostas
+memória registrado como singleton mantém os livros entre requisições. O serviço também é
+singleton e faz verificação e gravação juntas, para não entrar duplicado em requisições simultâneas. Os erros viram respostas
 `ProblemDetails` com 400, 404 e 409.
 
 ## Contexto técnico
