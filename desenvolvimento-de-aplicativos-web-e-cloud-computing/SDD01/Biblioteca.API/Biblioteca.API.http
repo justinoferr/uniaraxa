@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:5248/api/livros
+
+### Listar livros (lista vazia no início)
+GET {{baseUrl}}
+
+### Cadastrar livro
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "Dom Casmurro", "author": "Machado de Assis", "publicationYear": 1899, "available": true }
+
+### Cadastrar segundo livro
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "Duna", "author": "Frank Herbert", "publicationYear": 1965, "available": false }
+
+### Duplicado ignorando maiúsculas e minúsculas (409)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "  dom casmurro ", "author": "MACHADO DE ASSIS", "publicationYear": 1899, "available": true }
+
+### Título em branco (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "   ", "author": "Alguém", "publicationYear": 2000, "available": true }
+
+### Ano de publicação no futuro (400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{ "title": "Livro do Futuro", "author": "Alguém", "publicationYear": 9999, "available": true }
+
+### Consultar livro pelo id
+GET {{baseUrl}}/1
+
+### Consultar livro inexistente (404)
+GET {{baseUrl}}/999
+
+### Atualizar mantendo o próprio título (204)
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{ "title": "Dom Casmurro", "author": "Machado de Assis", "publicationYear": 1899, "available": false }
+
+### Atualizar com título e autor de outro livro (409)
+PUT {{baseUrl}}/2
+Content-Type: application/json
+
+{ "title": "DOM CASMURRO", "author": "machado de assis", "publicationYear": 1899, "available": true }
+
+### Atualizar livro inexistente (404)
+PUT {{baseUrl}}/999
+Content-Type: application/json
+
+{ "title": "Qualquer", "author": "Qualquer", "publicationYear": 2000, "available": true }
+
+### Excluir livro (204)
+DELETE {{baseUrl}}/2
+
+### Excluir livro inexistente (404)
+DELETE {{baseUrl}}/2

@@ -4,7 +4,7 @@
 
 **Criado em**: 2026-12-09
 
-**Status**: Esclarecido
+**Status**: Implementado
 
 **Entrada**: "Desenvolva um sistema de gerenciamento de livros de uma biblioteca. Considere todos os atributos, operações e regras de negócio da seção 3 deste enunciado. Defina requisitos funcionais, histórias de usuário e critérios de aceitação. Não inclua empréstimos, usuários ou autenticação."
 
