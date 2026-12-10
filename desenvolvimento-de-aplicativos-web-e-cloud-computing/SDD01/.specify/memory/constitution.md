@@ -1,50 +1,75 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constituição do Projeto Biblioteca
 
-## Core Principles
+## Princípios
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Código simples
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- O código DEVE resolver apenas o requisito atual, com o menor número possível de classes e
+  arquivos.
+- Nomes de classes, métodos e variáveis DEVEM estar em inglês, completos e descritivos; nomes de
+  uma letra ou abreviados não são permitidos.
+- O código NÃO DEVE ter código comentado nem comentários que repetem o que o código faz.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Motivo: código pequeno e legível é mais fácil de revisar e manter.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Separação de responsabilidades (DDD)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- A solução DEVE ter quatro projetos: `Biblioteca.Domain`, `Biblioteca.Application`,
+  `Biblioteca.Infrastructure` e `Biblioteca.API`.
+- `Biblioteca.Domain` NÃO DEVE referenciar nenhum outro projeto.
+- `Biblioteca.Application` e `Biblioteca.Infrastructure` DEVEM referenciar apenas o Domain.
+- `Biblioteca.API` referencia Application e Infrastructure, e usa a Infrastructure apenas para
+  registrar a implementação na injeção de dependência.
+- Controllers NÃO DEVEM conter regras de negócio nem acesso a dados.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Motivo: cada camada tem um único motivo para mudar e o domínio fica independente.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Repository Pattern e injeção de dependência
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- O acesso a dados DEVE passar por uma interface de repositório declarada no Domain.
+- A implementação do repositório DEVE ficar na Infrastructure.
+- Toda dependência DEVE ser recebida pelo construtor e registrada no `Program.cs`.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Motivo: o armazenamento pode ser trocado sem alterar domínio ou aplicação.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### IV. Validação das regras de negócio
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Regras de negócio DEVEM ficar na entidade e nos serviços da Application, nunca no controller.
+- Dados inválidos DEVEM ser rejeitados antes de qualquer gravação.
+- A API DEVE expor DTOs; a entidade de domínio não é recebida nem devolvida ao cliente.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Motivo: as regras ficam num lugar só e o contrato público não depende do modelo de domínio.
+
+### V. Padronização HTTP e documentação
+
+- Os endpoints DEVEM seguir REST e devolver os códigos definidos na especificação (200, 201, 204,
+  400, 404 e 409).
+- A API DEVE publicar um documento OpenAPI.
+- O repositório DEVE ter um README com as instruções de execução.
+
+Motivo: respostas previsíveis e documentação facilitam o uso e a avaliação da API.
+
+## Restrições técnicas
+
+- Stack: C#, .NET 10, ASP.NET Core Web API com Controllers e OpenAPI nativo.
+- Armazenamento: `List` em memória mantida enquanto a aplicação roda; os dados podem ser perdidos
+  ao reiniciar.
+- Fora do escopo: banco de dados, Entity Framework, autenticação, interface gráfica, empréstimos,
+  usuários e qualquer funcionalidade fora da especificação.
+
+## Fluxo de desenvolvimento
+
+- O trabalho DEVE seguir o fluxo do Spec Kit: constitution, specify, clarify, plan, tasks,
+  analyze, implement.
+- Cada etapa DEVE ter seu próprio commit, para que o histórico mostre o processo.
+- A solução DEVE compilar sem warnings e todos os endpoints DEVEM ser testados antes da entrega.
+
+## Governança
+
+- Esta constituição prevalece sobre qualquer outra prática do projeto.
+- Alterações DEVEM ser registradas aqui com nova versão: MAJOR para princípios removidos ou
+  redefinidos, MINOR para princípios ou seções novas, PATCH para ajustes de texto.
+- Todo plano DEVE ter uma verificação da constituição, e toda revisão DEVE conferir os princípios
+  acima. Qualquer desvio DEVE ser justificado no plano.
+
+**Versão**: 1.0.0 | **Ratificada em**: 2026-12-09 | **Última alteração**: 2026-12-09
