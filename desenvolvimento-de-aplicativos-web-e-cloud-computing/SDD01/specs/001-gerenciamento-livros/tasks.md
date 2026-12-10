@@ -60,9 +60,9 @@
 ## Fase 7: Acabamento
 
 - [x] T021 [P] Criar `Biblioteca.API/Biblioteca.API.http` com requisições para cada cenário de aceitação
-- [ ] T022 [P] Escrever o `README.md` com as instruções de execução
+- [x] T022 [P] Escrever o `README.md` com as instruções de execução
 - [x] T023 Compilar sem warnings e rodar os cenários do quickstart.md
-- [ ] T024 [P] Escrever o `respostas.md` com as questões teóricas e o relato do desenvolvimento
+- [x] T024 [P] Escrever o `respostas.md` com as questões teóricas e o relato do desenvolvimento
 
 ## Dependências
 
